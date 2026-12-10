@@ -10,9 +10,9 @@
   <meta name="theme-color" content="#1e3c72" />
   <link rel="stylesheet" href="style.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
-  <div class="encabezado">Papiweb Desarrollos Informáticos</div>
 </head>
 <body>
+  <div class="encabezado">Papiweb Desarrollos Informáticos</div>
   <!-- Pantalla Principal: Portada -->
   <div id="portada" class="pantalla activa">
     <div class="contenido">
@@ -81,6 +81,12 @@
         <span class="descripcion">Desafío Final Mixto</span>
         <span class="progreso-nivel">🔒</span>
       </button>
+      <button class="nivel nivel-challenger" data-nivel="8" data-bloqueado="true">
+        <span class="icono">⚡</span>
+        <span class="titulo">Challenger</span>
+        <span class="descripcion">Operaciones mixtas con dificultad creciente</span>
+        <span class="progreso-nivel">🔒</span>
+      </button>
     </div>
 
     <button id="btn-volver-menu" class="btn-volver">Volver</button>
@@ -102,7 +108,13 @@
     </div>
 
     <div class="contenedor-nivel">
+      <div class="sprites-challenger" aria-hidden="true">
+        <span class="sprite-robot">🤖</span>
+        <span class="sprite-rayo">⚡</span>
+        <span class="sprite-estrella">✨</span>
+      </div>
       <h2 id="titulo-nivel">Título del Nivel</h2>
+      <p id="dificultad-challenger" class="dificultad-challenger" hidden></p>
       <p id="enunciado">Operación o pregunta</p>
       <div id="visual"></div>
       <div id="opciones-multiple" class="opciones-multiple"></div>
