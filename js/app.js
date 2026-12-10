@@ -409,7 +409,7 @@ function normalizarRespuesta(valor) {
 }
 
 function verificarRespuesta(valor = entradaRespuesta.value) {
-  if (mensaje.textContent && mensaje.className.includes("correcto")) return;
+  if (mensaje.textContent && mensaje.classList.contains("correcto")) return;
 
   const respuestaUsuario = normalizarRespuesta(valor);
   const correcta = normalizarRespuesta(respuestaCorrecta);
