@@ -32,11 +32,40 @@ body::after {
   pointer-events: none;
 }
 
+.fondo-alternado {
+  position: fixed;
+  z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fondo-imagen {
+  position: absolute;
+  inset: 0;
+  background-position: center 44%;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.fondo-imagen-principal {
+  opacity: 1;
+  background-image: url("cynt.png");
+  animation:
+    alternar-fondo-principal 20s ease-in-out infinite,
+    movimiento-fondo 24s ease-in-out infinite alternate;
+}
+
+.fondo-imagen-secundario {
+  opacity: 0;
+  background-image: url("cynt2.png");
+  animation:
+    alternar-fondo-secundario 20s ease-in-out infinite,
+    movimiento-fondo 24s ease-in-out infinite alternate;
+}
+
 body::before {
-  background:
-    linear-gradient(135deg, rgba(8, 24, 48, 0.68), rgba(13, 30, 48, 0.36) 52%, rgba(46, 26, 15, 0.5)),
-    url("cynt.png") center 44% / cover no-repeat;
-  animation: fondo-cinematico 24s ease-in-out infinite alternate;
+  background: linear-gradient(135deg, rgba(8, 24, 48, 0.68), rgba(13, 30, 48, 0.36) 52%, rgba(46, 26, 15, 0.5));
 }
 
 body::after {
@@ -555,14 +584,42 @@ h1 {
   }
 }
 
-@keyframes fondo-cinematico {
+@keyframes alternar-fondo-principal {
+  0%,
+  44% {
+    opacity: 1;
+  }
+  50%,
+  94% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes alternar-fondo-secundario {
+  0%,
+  44% {
+    opacity: 0;
+  }
+  50%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes movimiento-fondo {
   from {
-    background-position: center 44%, center 44%;
-    background-size: auto, 100% auto;
+    transform: scale(1.02);
+    background-position: center 44%;
   }
   to {
-    background-position: center 48%, center 48%;
-    background-size: auto, 106% auto;
+    transform: scale(1.08);
+    background-position: center 48%;
   }
 }
 
@@ -729,6 +786,18 @@ h1 {
   body::before,
   body::after {
     animation: none;
+  }
+
+  .fondo-imagen {
+    animation: none;
+  }
+
+  .fondo-imagen-principal {
+    opacity: 1;
+  }
+
+  .fondo-imagen-secundario {
+    opacity: 0;
   }
 
   .nivel-challenger[data-bloqueado="false"],

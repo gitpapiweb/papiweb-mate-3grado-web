@@ -31,7 +31,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir public
-          cp index.html style.css cynt.png public/
+          cp index.html style.css cynt.png cynt2.png public/
           cp -R js public/js
 
       - name: Upload site files
